@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { api } from '../api.js';
 
-export default function ReviewList({ rows, loadError }) {
+export default function ReviewList({ rows, loadError, onDeleted }) {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
   async function handleDelete(id) {
     try {
       await api.remove(id);
+      onDeleted(id);
       setError('');
     } catch (err) {
       setError(err.message);

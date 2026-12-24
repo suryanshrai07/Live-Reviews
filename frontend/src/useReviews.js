@@ -57,7 +57,9 @@ export function useReviews() {
 
   // Deleted reviews stay in the table until their highlight expires
   const byId = new Map(reviews.map((review) => [review._id, review]));
-  Object.values(highlights).forEach(({ review }) => byId.set(review._id, review));
+  Object.values(highlights).forEach(({ review }) =>
+    byId.set(review._id, review),
+  );
 
   const rows = [...byId.values()]
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))

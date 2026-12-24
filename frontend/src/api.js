@@ -15,4 +15,5 @@ export const api = {
   create: (review) => request('', 'POST', review),
   update: (id, review) => request(`/${id}`, 'PUT', review),
   remove: (id) => request(`/${id}`, 'DELETE'),
+  restore: (id) => request(`/${id}/restore`, 'PATCH'),
 };

@@ -4,7 +4,7 @@ import { api } from '../api.js';
 
 const EMPTY = { title: '', content: '' };
 
-export default function ReviewForm() {
+export default function ReviewForm({ onDeleted }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const [initial, setInitial] = useState(EMPTY);
@@ -81,7 +81,12 @@ export default function ReviewForm() {
           <button
             type="button"
             disabled={!ready}
-            onClick={() => submit(() => api.remove(id))}
+            onClick={() =>
+              submit(async () => {
+                await api.remove(id);
+                onDeleted(id);
+              })
+            }
           >
             Delete
           </button>
