@@ -43,3 +43,15 @@ textarea {
 .error {
   color: #b00020;
 }
+
+tr.created {
+  background: #c8f7c5;
+}
+
+tr.updated {
+  background: #cce5ff;
+}
+
+tr.deleted {
+  background: #ffcccc;
+}
